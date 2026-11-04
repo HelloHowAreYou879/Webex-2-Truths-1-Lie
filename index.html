@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Two Truths and a Lie</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script
+        src="https://unpkg.com/@webex/embedded-app-sdk@latest"
+        defer>
+    </script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <h1>Two Truths and a Lie</h1>
+
+    <p id="connectionStatus">Connecting...</p>
+
+    <div id="joinSection">
+        <h2>Join the Game</h2>
+
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+        >
+
+        <button id="joinButton">Join Game</button>
+    </div>
+
+    <div id="lobbySection" style="display: none;">
+        <h2>Game Lobby</h2>
+
+        <h3>Participants:</h3>
+        <ul id="playerList"></ul>
+
+        
+        <div id="statementSection">
+            <h3>Your Statements</h3>
+            <p>Enter two truths and one lie about yourself.</p>
+
+            <input type="text" id="statement1"
+                placeholder="Statement 1">
+
+            <input type="text" id="statement2"
+                placeholder="Statement 2">
+
+            <input type="text" id="statement3"
+                placeholder="Statement 3">
+
+            <p>Which statement is the lie?</p>
+
+            <select id="lieSelect">
+                <option value="0">Statement 1</option>
+                <option value="1">Statement 2</option>
+                <option value="2">Statement 3</option>
+            </select>
+
+            <button id="submitStatements">
+                Submit Statements
+            </button>
+        </div>
+
+        <p id="submissionStatus"></p>
+
+        
+        <p id="readyStatus"></p>
+
+        <button id="startGameButton" style="display: none;">
+            Start Game
+        </button>
+
+
+    </div>
+
+    
+    <div id="gameSection" style="display: none;">
+        <h2 id="currentPlayer"></h2>
+
+        <h3>Which statement is the lie?</h3>
+
+        <ul id="gameStatements"></ul>
+        
+        <p id="votingStatus"></p>
+
+        <div id="revealSection" style="display: none;">
+            <h3>Answer Revealed!</h3>
+            <p id="correctAnswer"></p>
+
+            <h3>Scores</h3>
+            <ul id="scoreList"></ul>
+
+            
+            <button id="nextRoundButton">
+                Next Round
+            </button>
+        </div>
+
+    </div>
+
+    <div id="finalSection" style="display: none;">
+        <h2>Game Over!</h2>
+        <h3>Final Leaderboard</h3>
+        <ol id="finalScores"></ol>
+    </div>
+
+</body>
+
+</html>
